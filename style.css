@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap');
+
+body {
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    background: radial-gradient(circle at top, #3b0000, #120000 70%);
+    color: #f5e6b8;
+}
+
+.titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px gold;
+}
+
+.ruleta-wrapper {
+    position: relative;
+    width: 320px;
+    max-width: 90vw;
+    margin: 0 auto;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    border: 8px solid gold;
+    box-shadow: 0 0 20px gold, inset 0 0 15px rgba(0,0,0,0.6);
+    background: #111;
+    cursor: pointer;
+}
+
+.flecha {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 20px solid gold;
+    filter: drop-shadow(0 0 5px gold);
+}
+
+.controles {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+input {
+    padding: 10px;
+    width: 200px;
+    border-radius: 6px;
+    border: none;
+}
+
+button {
+    padding: 10px 14px;
+    background: linear-gradient(#b8860b, #8b6508);
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255,215,0,0.6);
+}
+
+button:hover {
+    background: linear-gradient(#ffd700, #b8860b);
+}
+
+#resultado {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 8px gold;
+}
+
+.hint {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* 🎰 MODALES */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-box {
+    background: radial-gradient(circle at top, #3b0000, #120000 80%);
+    border: 3px solid gold;
+    border-radius: 12px;
+    padding: 20px;
+    width: 90%;
+    max-width: 320px;
+    box-shadow: 0 0 25px gold;
+}
+
+.modal-box h2 {
+    margin-top: 0;
+    font-family: 'Cinzel', serif;
+}
+
+.modal-botones {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+/* 🎉 CONFETI */
+.confeti {
+    position: fixed;
+    top: -10px;
+    width: 8px;
+    height: 14px;
+    background: linear-gradient(gold, #b8860b);
+    animation: caer linear forwards;
+    z-index: 2000;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
